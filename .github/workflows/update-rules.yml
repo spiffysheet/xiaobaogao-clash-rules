@@ -1,0 +1,38 @@
+name: Auto Update Xiaobaogao Clash Rules
+
+on:
+  schedule:
+    # 每天北京时间凌晨 4:00 (UTC 20:00) 自动拉取小报告最新清单并同步规则
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest xiaobaogao catalog and regenerate rules
+        run: python generate_clash_rules.py --update
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add catalog.json xiaobaogao-override.js rules/
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+          else
+            VERSION=$(python -c "import json; d=json.load(open('catalog.json', encoding='utf-8')); print(f\"{d.get('version')} ({d.get('date')})\")")
+            git commit -m "chore: sync xiaobaogao catalog $VERSION"
+            git push
+          fi
