@@ -1,0 +1,117 @@
+# 小米稳妥推荐版（A 级：实锤上报 + 小米/运营商/常见SDK统计广告，一般不影响系统功能）
+# 数据来源: 小报告 (bufanche/xiaobaogao) catalog.json
+# 清单版本: 2026122202 (2026-12-22)
+# 原始域名数: 108 | 合并子域名后等效后缀数: 103
+# 用法: 直接将下列规则粘贴到 Clash Meta 配置文件 rules: 的最顶部（优先于代理/直连规则）
+rules:
+  # [g:cmcc] 中国移动的手机上报地址 (红标-实锤, A级)
+  - DOMAIN-SUFFIX,fxltsbl.com,REJECT
+  # [g:ctcc] 中国电信的手机登记地址 (红标-实锤, A级)
+  - DOMAIN-SUFFIX,typdm.tydevice.com,REJECT
+  - DOMAIN-SUFFIX,zzhc.vnet.cn,REJECT
+  # [g:cucc] 中国联通的手机上报地址 (红标-实锤, A级)
+  - DOMAIN-SUFFIX,dm.wo.com.cn,REJECT
+  # [g:mistat] 小米统计 (红标-实锤, A级)
+  - DOMAIN-SUFFIX,tracking.eu.miui.com,REJECT
+  - DOMAIN-SUFFIX,tracking.india.miui.com,REJECT
+  - DOMAIN-SUFFIX,tracking.intl.miui.com,REJECT
+  - DOMAIN-SUFFIX,tracking.miui.com,REJECT
+  - DOMAIN-SUFFIX,tracking.rus.miui.com,REJECT
+  # [g:miqual] 小米系统质量服务的上传地址 (红标-实锤, A级)
+  - DOMAIN-SUFFIX,port.sec.miui.com,REJECT
+  # [v:小米:A] 小米的统计、广告地址 (橙标-风险, A级)
+  - DOMAIN-SUFFIX,11-c3.bigdata.ctc.neo.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,5-c3.bigdata.ctc.neo.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,ad.eu.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,ad.india.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,ad.intl.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,ad.intl.xiaomi.com.edgesuite.net,REJECT
+  - DOMAIN-SUFFIX,ad.intl.xiaomi.com.ksyna.net,REJECT
+  - DOMAIN-SUFFIX,ad.intl.xiaomi.com.mgslb.com,REJECT
+  - DOMAIN-SUFFIX,ad.mi.com,REJECT
+  - DOMAIN-SUFFIX,ad.miui.com,REJECT
+  - DOMAIN-SUFFIX,ad.rus.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,ad.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,ads.mi.com,REJECT
+  - DOMAIN-SUFFIX,adv.l7.34.sec.miui.com,REJECT
+  - DOMAIN-SUFFIX,adv.sec.intl.miui.com,REJECT
+  - DOMAIN-SUFFIX,adv.sec.miui.com,REJECT
+  - DOMAIN-SUFFIX,adx.tv.mi.com,REJECT
+  - DOMAIN-SUFFIX,analytics.ff.avast.sec.miui.com,REJECT
+  - DOMAIN-SUFFIX,bigdata-lbs-pri-c3.alb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,br-miuilog.sms.intl.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,bsp.sasdc.pandora.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,bugreport.pt.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,bugreport.xiaomi.net,REJECT
+  - DOMAIN-SUFFIX,data.sec.intl.miui.com,REJECT
+  - DOMAIN-SUFFIX,data.sec.miui.com,REJECT
+  - DOMAIN-SUFFIX,extranet.ap-south-1.miui-l7-feedback.gualne84bg.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,extranet.ap-south-1.miui-l7-feedback.y5qvxdjy6g.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,extranet.ap-southeast-1.miui-l7-feedback.d6ocem01vo.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,extranet.ap-southeast-1.miui-l7-feedback.qkou0akepj.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,extranet.ap-southeast-1.miui-l7-feedback.s3hawgekth.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,extranet.c3.bigdata-l7-dp-lan.x0x8wmy6im.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,extranet.c3.bigdata-l7-trackservice.nbnpzmfyom.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,extranet.c3.feedback.2ddfrkx42q.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,extranet.c3.miui-l7-feedback.1irknwwveg.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,extranet.c4.miui-l7-feedback.izsagsovue.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,extranet.c4.miui-l7-feedback.q2fo3bs76f.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,extranet.eu-east-1.miui-l7-feedback.c7qiwffdmn.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,extranet.eu-east-1.miui-l7-feedback.fvlyh0lisv.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,feedback.miui.com,REJECT
+  - DOMAIN-SUFFIX,global-ad-extranet-pri-azams.alb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,global-ad-extranet-pri-azpn.alb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,global-ad-intl-pri-alisgp.alb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,global-ad-pri-alisgp.alb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,gstat.pandora.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,in-miuilog.sms.intl.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,intranet.c3.bigdata-l7-trackservice.eup4xvxeqr.elb.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,log-abroad.avlyun.sec.miui.com,REJECT
+  - DOMAIN-SUFFIX,log.pt.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,logs.n.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,mibi.stat.pt.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,mistat.india.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,mistat.india.xiaomi.com.edgesuite.net,REJECT
+  - DOMAIN-SUFFIX,mistat.india.xiaomi.com.ksyna.net,REJECT
+  - DOMAIN-SUFFIX,mistat.intl.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,mistat.intl.xiaomi.com.edgesuite.net,REJECT
+  - DOMAIN-SUFFIX,mistat.intl.xiaomi.com.ksyna.net,REJECT
+  - DOMAIN-SUFFIX,mistat.rus.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,mistat.rus.xiaomi.com.edgesuite.net,REJECT
+  - DOMAIN-SUFFIX,mistat.rus.xiaomi.com.ksyna.net,REJECT
+  - DOMAIN-SUFFIX,mistat.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,mistat.xiaomi.com.mgslb.com,REJECT
+  - DOMAIN-SUFFIX,miui-l7-data-other-c3.pt.miui.com,REJECT
+  - DOMAIN-SUFFIX,miui-l7-data-other.pt.miui.com,REJECT
+  - DOMAIN-SUFFIX,mm-miuilog.sms.intl.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,monitor.pt.ai.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,monitor.scf.pt.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,mqs-log.miui.com,REJECT
+  - DOMAIN-SUFFIX,mx-miuilog.sms.intl.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,my-miuilog.sms.intl.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,ph-miuilog.sms.intl.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,report.n.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,ru-miuilog.sms.intl.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,secure.report.iss.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,sentry.be.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,sentry.pt.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,sentry.sec.miui.com,REJECT
+  - DOMAIN-SUFFIX,staging.stat.pt.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,stat.miui.com,REJECT
+  - DOMAIN-SUFFIX,stat.pandora.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,stat.www.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,stat.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,stat.youpin.mi.com,REJECT
+  - DOMAIN-SUFFIX,static.ptqy.gitv.tv,REJECT
+  - DOMAIN-SUFFIX,th-miuilog.sms.intl.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,tr-miuilog.sms.intl.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,tracker-preview.ai.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,tracker.ai.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,vn-miuilog.sms.intl.xiaomi.com,REJECT
+  # [g:txad] 腾讯的广告和统计地址 (橙标-风险, A级)
+  - DOMAIN-SUFFIX,h.trace.qq.com,REJECT
+  - DOMAIN-SUFFIX,sdkreport.e.qq.com,REJECT
+  - DOMAIN-SUFFIX,xs.gdt.qq.com,REJECT
+  # [g:bytelog] 字节的日志地址 (橙标-风险, A级)
+  - DOMAIN-SUFFIX,log.zijieapi.com,REJECT
+  - DOMAIN-SUFFIX,mon.zijieapi.com,REJECT

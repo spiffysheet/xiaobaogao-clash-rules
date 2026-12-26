@@ -1,0 +1,131 @@
+# 小米隐私加强版（稳妥版 + 小米反诈/病毒扫描 + 手机已装讯飞/百度/搜狗输入法后台上报）
+# 数据来源: 小报告 (bufanche/xiaobaogao) catalog.json
+# 清单版本: 2026122202 (2026-12-22)
+# 原始域名数: 117 | 合并子域名后等效后缀数: 112
+# 用法: rule-providers 中设置 behavior: classical, format: yaml
+payload:
+  # [g:cmcc] 中国移动的手机上报地址 (红标-实锤, A级)
+  - DOMAIN-SUFFIX,fxltsbl.com
+  # [g:ctcc] 中国电信的手机登记地址 (红标-实锤, A级)
+  - DOMAIN-SUFFIX,typdm.tydevice.com
+  - DOMAIN-SUFFIX,zzhc.vnet.cn
+  # [g:cucc] 中国联通的手机上报地址 (红标-实锤, A级)
+  - DOMAIN-SUFFIX,dm.wo.com.cn
+  # [g:mistat] 小米统计 (红标-实锤, A级)
+  - DOMAIN-SUFFIX,tracking.eu.miui.com
+  - DOMAIN-SUFFIX,tracking.india.miui.com
+  - DOMAIN-SUFFIX,tracking.intl.miui.com
+  - DOMAIN-SUFFIX,tracking.miui.com
+  - DOMAIN-SUFFIX,tracking.rus.miui.com
+  # [g:miqual] 小米系统质量服务的上传地址 (红标-实锤, A级)
+  - DOMAIN-SUFFIX,port.sec.miui.com
+  # [v:小米:A] 小米的统计、广告地址 (橙标-风险, A级)
+  - DOMAIN-SUFFIX,11-c3.bigdata.ctc.neo.xiaomi.com
+  - DOMAIN-SUFFIX,5-c3.bigdata.ctc.neo.xiaomi.com
+  - DOMAIN-SUFFIX,ad.eu.xiaomi.com
+  - DOMAIN-SUFFIX,ad.india.xiaomi.com
+  - DOMAIN-SUFFIX,ad.intl.xiaomi.com
+  - DOMAIN-SUFFIX,ad.intl.xiaomi.com.edgesuite.net
+  - DOMAIN-SUFFIX,ad.intl.xiaomi.com.ksyna.net
+  - DOMAIN-SUFFIX,ad.intl.xiaomi.com.mgslb.com
+  - DOMAIN-SUFFIX,ad.mi.com
+  - DOMAIN-SUFFIX,ad.miui.com
+  - DOMAIN-SUFFIX,ad.rus.xiaomi.com
+  - DOMAIN-SUFFIX,ad.xiaomi.com
+  - DOMAIN-SUFFIX,ads.mi.com
+  - DOMAIN-SUFFIX,adv.l7.34.sec.miui.com
+  - DOMAIN-SUFFIX,adv.sec.intl.miui.com
+  - DOMAIN-SUFFIX,adv.sec.miui.com
+  - DOMAIN-SUFFIX,adx.tv.mi.com
+  - DOMAIN-SUFFIX,analytics.ff.avast.sec.miui.com
+  - DOMAIN-SUFFIX,bigdata-lbs-pri-c3.alb.xiaomi.com
+  - DOMAIN-SUFFIX,br-miuilog.sms.intl.xiaomi.com
+  - DOMAIN-SUFFIX,bsp.sasdc.pandora.xiaomi.com
+  - DOMAIN-SUFFIX,bugreport.pt.xiaomi.com
+  - DOMAIN-SUFFIX,bugreport.xiaomi.net
+  - DOMAIN-SUFFIX,data.sec.intl.miui.com
+  - DOMAIN-SUFFIX,data.sec.miui.com
+  - DOMAIN-SUFFIX,extranet.ap-south-1.miui-l7-feedback.gualne84bg.elb.xiaomi.com
+  - DOMAIN-SUFFIX,extranet.ap-south-1.miui-l7-feedback.y5qvxdjy6g.elb.xiaomi.com
+  - DOMAIN-SUFFIX,extranet.ap-southeast-1.miui-l7-feedback.d6ocem01vo.elb.xiaomi.com
+  - DOMAIN-SUFFIX,extranet.ap-southeast-1.miui-l7-feedback.qkou0akepj.elb.xiaomi.com
+  - DOMAIN-SUFFIX,extranet.ap-southeast-1.miui-l7-feedback.s3hawgekth.elb.xiaomi.com
+  - DOMAIN-SUFFIX,extranet.c3.bigdata-l7-dp-lan.x0x8wmy6im.elb.xiaomi.com
+  - DOMAIN-SUFFIX,extranet.c3.bigdata-l7-trackservice.nbnpzmfyom.elb.xiaomi.com
+  - DOMAIN-SUFFIX,extranet.c3.feedback.2ddfrkx42q.elb.xiaomi.com
+  - DOMAIN-SUFFIX,extranet.c3.miui-l7-feedback.1irknwwveg.elb.xiaomi.com
+  - DOMAIN-SUFFIX,extranet.c4.miui-l7-feedback.izsagsovue.elb.xiaomi.com
+  - DOMAIN-SUFFIX,extranet.c4.miui-l7-feedback.q2fo3bs76f.elb.xiaomi.com
+  - DOMAIN-SUFFIX,extranet.eu-east-1.miui-l7-feedback.c7qiwffdmn.elb.xiaomi.com
+  - DOMAIN-SUFFIX,extranet.eu-east-1.miui-l7-feedback.fvlyh0lisv.elb.xiaomi.com
+  - DOMAIN-SUFFIX,feedback.miui.com
+  - DOMAIN-SUFFIX,global-ad-extranet-pri-azams.alb.xiaomi.com
+  - DOMAIN-SUFFIX,global-ad-extranet-pri-azpn.alb.xiaomi.com
+  - DOMAIN-SUFFIX,global-ad-intl-pri-alisgp.alb.xiaomi.com
+  - DOMAIN-SUFFIX,global-ad-pri-alisgp.alb.xiaomi.com
+  - DOMAIN-SUFFIX,gstat.pandora.xiaomi.com
+  - DOMAIN-SUFFIX,in-miuilog.sms.intl.xiaomi.com
+  - DOMAIN-SUFFIX,intranet.c3.bigdata-l7-trackservice.eup4xvxeqr.elb.xiaomi.com
+  - DOMAIN-SUFFIX,log-abroad.avlyun.sec.miui.com
+  - DOMAIN-SUFFIX,log.pt.xiaomi.com
+  - DOMAIN-SUFFIX,logs.n.xiaomi.com
+  - DOMAIN-SUFFIX,mibi.stat.pt.xiaomi.com
+  - DOMAIN-SUFFIX,mistat.india.xiaomi.com
+  - DOMAIN-SUFFIX,mistat.india.xiaomi.com.edgesuite.net
+  - DOMAIN-SUFFIX,mistat.india.xiaomi.com.ksyna.net
+  - DOMAIN-SUFFIX,mistat.intl.xiaomi.com
+  - DOMAIN-SUFFIX,mistat.intl.xiaomi.com.edgesuite.net
+  - DOMAIN-SUFFIX,mistat.intl.xiaomi.com.ksyna.net
+  - DOMAIN-SUFFIX,mistat.rus.xiaomi.com
+  - DOMAIN-SUFFIX,mistat.rus.xiaomi.com.edgesuite.net
+  - DOMAIN-SUFFIX,mistat.rus.xiaomi.com.ksyna.net
+  - DOMAIN-SUFFIX,mistat.xiaomi.com
+  - DOMAIN-SUFFIX,mistat.xiaomi.com.mgslb.com
+  - DOMAIN-SUFFIX,miui-l7-data-other-c3.pt.miui.com
+  - DOMAIN-SUFFIX,miui-l7-data-other.pt.miui.com
+  - DOMAIN-SUFFIX,mm-miuilog.sms.intl.xiaomi.com
+  - DOMAIN-SUFFIX,monitor.pt.ai.xiaomi.com
+  - DOMAIN-SUFFIX,monitor.scf.pt.xiaomi.com
+  - DOMAIN-SUFFIX,mqs-log.miui.com
+  - DOMAIN-SUFFIX,mx-miuilog.sms.intl.xiaomi.com
+  - DOMAIN-SUFFIX,my-miuilog.sms.intl.xiaomi.com
+  - DOMAIN-SUFFIX,ph-miuilog.sms.intl.xiaomi.com
+  - DOMAIN-SUFFIX,report.n.xiaomi.com
+  - DOMAIN-SUFFIX,ru-miuilog.sms.intl.xiaomi.com
+  - DOMAIN-SUFFIX,secure.report.iss.xiaomi.com
+  - DOMAIN-SUFFIX,sentry.be.xiaomi.com
+  - DOMAIN-SUFFIX,sentry.pt.xiaomi.com
+  - DOMAIN-SUFFIX,sentry.sec.miui.com
+  - DOMAIN-SUFFIX,staging.stat.pt.xiaomi.com
+  - DOMAIN-SUFFIX,stat.miui.com
+  - DOMAIN-SUFFIX,stat.pandora.xiaomi.com
+  - DOMAIN-SUFFIX,stat.www.xiaomi.com
+  - DOMAIN-SUFFIX,stat.xiaomi.com
+  - DOMAIN-SUFFIX,stat.youpin.mi.com
+  - DOMAIN-SUFFIX,static.ptqy.gitv.tv
+  - DOMAIN-SUFFIX,th-miuilog.sms.intl.xiaomi.com
+  - DOMAIN-SUFFIX,tr-miuilog.sms.intl.xiaomi.com
+  - DOMAIN-SUFFIX,tracker-preview.ai.xiaomi.com
+  - DOMAIN-SUFFIX,tracker.ai.xiaomi.com
+  - DOMAIN-SUFFIX,vn-miuilog.sms.intl.xiaomi.com
+  # [g:txad] 腾讯的广告和统计地址 (橙标-风险, A级)
+  - DOMAIN-SUFFIX,h.trace.qq.com
+  - DOMAIN-SUFFIX,sdkreport.e.qq.com
+  - DOMAIN-SUFFIX,xs.gdt.qq.com
+  # [g:bytelog] 字节的日志地址 (橙标-风险, A级)
+  - DOMAIN-SUFFIX,log.zijieapi.com
+  - DOMAIN-SUFFIX,mon.zijieapi.com
+  # [g:mifraud] 小米反诈识别 (橙标-风险, B级) | 注意: 诈骗提醒可能受影响。
+  - DOMAIN-SUFFIX,detection-aigc.engine.miui.com
+  - DOMAIN-SUFFIX,fraud-detection.engine.miui.com
+  # [g:miscan] 小米病毒扫描 (橙标-风险, B级) | 注意: 病毒扫描、隐私风险检测可能受影响。
+  - DOMAIN-SUFFIX,flash.sec.miui.com
+  # [g:xunfei] 讯飞输入法 (橙标-风险, B级) | 注意: 讯飞的云端联想和语音输入可能受影响。
+  - DOMAIN-SUFFIX,imeclient.openspeech.cn
+  - DOMAIN-SUFFIX,l1.xfinfr.com
+  - DOMAIN-SUFFIX,pinyin.voicecloud.cn
+  # [g:bdime] 百度输入法 (橙标-风险, B级) | 注意: 百度输入法的联想可能受影响。
+  - DOMAIN-SUFFIX,mime.baidu.com
+  # [g:sogou] 搜狗输入法 (橙标-风险, B级) | 注意: 搜狗的云端联想可能用不了。
+  - DOMAIN-SUFFIX,push-service.sginput.qq.com
+  - DOMAIN-SUFFIX,ws-keyboard.shouji.sogou.com
