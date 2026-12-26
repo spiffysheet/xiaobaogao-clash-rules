@@ -1,0 +1,8 @@
+# 防止私人机场订阅链接或本地脚本被误提交到 GitHub！
+BoostNet-*.yaml
+*private*.yaml
+*secret*.yaml
+sub_raw.yaml
+build_my_clash_config.py
+build_cmfa_backup.py
+__pycache__/

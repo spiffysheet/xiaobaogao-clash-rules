@@ -1,0 +1,64 @@
+# ==============================================================================
+# 纯国内直连 + 仅小报告隐私拦截（Clash Mi 专用轻量配置）
+# 用途:
+#   当你不需要科学上网、只想正常使用国内网络/校园网/游戏低延迟，
+#   同时继续拦截小米与三大运营商的后台隐私上报时，切换到这个配置即可！
+# 原理:
+#   本配置不含任何机场代理节点，默认所有流量走 DIRECT（国内直连，不耗翻墙流量）；
+#   搭配 Clash Mi 全局覆写 xiaobaogao-override.js 后，114 条小报告隐私拦截规则
+#   会自动插在最顶部，优先 REJECT 隐私上报域名和广告组件，其余全部直连放行！
+# ==============================================================================
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+
+dns:
+  enable: true
+  ipv6: false
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  use-hosts: true
+  nameserver:
+    - 'https://doh.pub/dns-query'
+    - 'https://dns.alidns.com/dns-query'
+    - 'tls://dot.pub:853'
+    - 'tls://dns.alidns.com:853'
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - '*.localhost'
+    - '*.test'
+    - 'localhost.ptlogin2.qq.com'
+    - '+.stun.*.*'
+    - '+.stun.*.*.*'
+    - '+.stun.*.*.*.*'
+    - 'lens.l.google.com'
+    - '*.srv.nintendo.net'
+    - '+.stun.playstation.net'
+    - 'xbox.*.*.microsoft.com'
+    - '*.*.xboxlive.com'
+    - '+.msftncsi.com'
+    - '+.msftconnecttest.com'
+
+proxies:
+  - name: '直连出口'
+    type: direct
+
+proxy-groups:
+  - name: '🏠 国内直连'
+    type: select
+    proxies:
+      - 'DIRECT'
+
+rules:
+  # 全局覆写 xiaobaogao-override.js 会把全部小报告隐私黑名单自动插在此处之前！
+  # 其余所有正常国内流量全部直连：
+  - 'MATCH,🏠 国内直连'
