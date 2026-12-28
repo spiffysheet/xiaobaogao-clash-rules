@@ -246,8 +246,12 @@ def write_override_js(cat: dict) -> None:
     js = f"""// ============================================================================
 // 小报告 -> Clash Mi / Clash Verge Rev / Mihomo Party 全局 JS 覆写脚本
 // 清单版本: {cat.get('version')} ({cat.get('date')})
-// 作用: 无论你使用哪家机场订阅（或纯国内直连配置），每次更新都会自动把小报告隐私黑名单
-//       置顶注入，并在代理界面提供 3 个可一键开关的隐私策略组（支持随时切 DIRECT 放行）。
+// 作用:
+//   1. 自动在所有机场订阅（与纯国内直连配置）最顶部注入小报告隐私黑名单与 3 个可开关隐私组；
+//   2. 当检测到代理节点时，自动接管 DNS 为「零 DNS 泄露方案」：
+//      - 节点域名 & 国内常见域名走国内加密 DoH (DIRECT)
+//      - 所有海外域名及未知域名 100% 经由代理节点走 1.1.1.1 / 8.8.8.8 DoH，杜绝国内 ISP 泄露
+//      - 自动开启 sniffer 域名嗅探并关闭 allow-lan 局域网暴露
 // 隐私安全: 本脚本不含任何私人订阅链接或账号信息，可放心托管到 GitHub。
 // ============================================================================
 
@@ -289,12 +293,127 @@ function main(config) {{
     }}
   }}
 
-  // 2. 开启进程匹配以支持 Android 包名断网
+  // 2. 开启进程匹配 + 域名嗅探 + 关闭局域网暴露
   if (!config["find-process-mode"]) {{
     config["find-process-mode"] = "strict";
   }}
+  config["allow-lan"] = false;
+  config["sniffer"] = {{
+    enable: true,
+    "force-dns-mapping": true,
+    "parse-pure-ip": true,
+    sniff: {{
+      HTTP: {{ ports: [80, "8080-8880"], "override-destination": true }},
+      TLS: {{ ports: [443, 8443] }},
+      QUIC: {{ ports: [443, 8443] }},
+    }},
+  }};
 
-  // 3. 将小报告隐私黑名单插入 rules 最顶部（优先级最高）
+  // 3. 检测当前是否为含代理节点的订阅配置，若是则强制应用零 DNS 泄露配置
+  const realProxies = Array.isArray(config.proxies)
+    ? config.proxies.filter((p) => p && p.type && p.type !== "direct")
+    : [];
+  const hasProxyProvider =
+    config["proxy-providers"] &&
+    typeof config["proxy-providers"] === "object" &&
+    Object.keys(config["proxy-providers"]).length > 0;
+
+  if (realProxies.length > 0 || hasProxyProvider) {{
+    let mainGroup = "";
+    if (Array.isArray(config.rules)) {{
+      for (let i = config.rules.length - 1; i >= 0; i--) {{
+        const r = String(config.rules[i] || "").trim();
+        if (r.startsWith("MATCH,")) {{
+          const parts = r.split(",").map((s) => s.trim());
+          if (parts.length >= 2 && parts[1] !== "DIRECT" && parts[1] !== "REJECT") {{
+            mainGroup = parts[1];
+            break;
+          }}
+        }}
+      }}
+    }}
+    if (!mainGroup) {{
+      const privacySet = new Set(privacyGroups.map((g) => g.name));
+      const candidate = config["proxy-groups"].find(
+        (g) => g && g.name && g.type === "select" && !privacySet.has(g.name)
+      );
+      if (candidate) mainGroup = candidate.name;
+    }}
+
+    if (mainGroup) {{
+      const proxyDoh = [
+        `https://1.1.1.1/dns-query#${{mainGroup}}`,
+        `https://8.8.8.8/dns-query#${{mainGroup}}`,
+      ];
+      const cnDoh = [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://1.12.12.12/dns-query#DIRECT",
+      ];
+      const existingFakeIpFilter =
+        config.dns && Array.isArray(config.dns["fake-ip-filter"])
+          ? config.dns["fake-ip-filter"]
+          : [
+              "*.lan",
+              "*.local",
+              "*.localhost",
+              "*.test",
+              "localhost.ptlogin2.qq.com",
+              "+.stun.*.*",
+              "+.stun.*.*.*",
+              "+.stun.*.*.*.*",
+              "lens.l.google.com",
+              "*.srv.nintendo.net",
+              "+.stun.playstation.net",
+              "xbox.*.*.microsoft.com",
+              "*.*.xboxlive.com",
+              "+.msftncsi.com",
+              "+.msftconnecttest.com",
+            ];
+
+      config["dns"] = {{
+        enable: true,
+        ipv6: false,
+        "enhanced-mode": "fake-ip",
+        "fake-ip-range": "198.18.0.1/16",
+        "use-hosts": true,
+        "respect-rules": true,
+        "default-nameserver": ["223.5.5.5", "119.29.29.29"],
+        "proxy-server-nameserver": cnDoh,
+        "direct-nameserver": cnDoh,
+        "nameserver-policy": {{
+          "+.cn": cnDoh,
+          "+.qq.com": cnDoh,
+          "+.weixin.qq.com": cnDoh,
+          "+.wechat.com": cnDoh,
+          "+.baidu.com": cnDoh,
+          "+.bilibili.com": cnDoh,
+          "+.taobao.com": cnDoh,
+          "+.tmall.com": cnDoh,
+          "+.jd.com": cnDoh,
+          "+.alipay.com": cnDoh,
+          "+.163.com": cnDoh,
+          "+.zhihu.com": cnDoh,
+          "+.douyin.com": cnDoh,
+          "+.xiaohongshu.com": cnDoh,
+          "+.mi.com": cnDoh,
+          "+.xiaomi.com": cnDoh,
+          "+.miui.com": cnDoh,
+          "+.amap.com": cnDoh,
+          "+.meituan.com": cnDoh,
+          "+.dianping.com": cnDoh,
+          "+.ctrip.com": cnDoh,
+          "+.12306.cn": cnDoh,
+          "+.chaoxing.com": cnDoh,
+          "+.deepseek.com": cnDoh,
+          "+.boost1.shop": cnDoh,
+        }},
+        nameserver: proxyDoh,
+        "fake-ip-filter": existingFakeIpFilter,
+      }};
+    }}
+  }}
+
+  // 4. 将小报告隐私黑名单插入 rules 最顶部（优先级最高）
   const privacyRules = {json.dumps(all_prepend, ensure_ascii=False, indent=4)};
 
   config.rules = Array.isArray(config.rules) ? config.rules : [];
